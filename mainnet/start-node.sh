@@ -72,7 +72,7 @@ else
     gc_mode=$GC_MODE
 fi
 
-INSTANCE_IP=$(curl https://checkip.amazonaws.com)
+INSTANCE_IP="${PUBLIC_IP:-$(curl https://checkip.amazonaws.com)}"
 netstats="${INSTANCE_NAME}:xinfin_xdpos_hybrid_network_stats@stats.xinfin.network:3000"
 
 echo "Starting nodes with $bootnodes ..."
