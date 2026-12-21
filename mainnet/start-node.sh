@@ -111,6 +111,7 @@ args=(
     --port 30303
     --unlock "${wallet}"
     --password "${PASSWORD_FILE}"
+    --miner.etherbase "${wallet}"
     --mine
     --gasprice "1"
     --targetgaslimit "420000000"
