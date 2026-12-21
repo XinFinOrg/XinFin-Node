@@ -4,7 +4,12 @@ PASSWORD_FILE="${PASSWORD_FILE:-/work/.pwd}"
 if [[ -d "${PASSWORD_FILE}" ]]; then
     PASSWORD_FILE="${PASSWORD_FILE%/}/password"
 fi
-touch "${PASSWORD_FILE}"
+if [[ ! -e "${PASSWORD_FILE}" ]]; then
+    if ! touch "${PASSWORD_FILE}" 2>/dev/null; then
+        PASSWORD_FILE="/tmp/xdc-password"
+        touch "${PASSWORD_FILE}"
+    fi
+fi
 
 if [ ! -d /work/xdcchain/XDC/chaindata ]; then
     wallet=$(XDC account new --password "${PASSWORD_FILE}" --datadir /work/xdcchain | awk -F '[{}]' '{print $2}')
