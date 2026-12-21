@@ -1,7 +1,13 @@
 #!/bin/bash
 
+PASSWORD_FILE="${PASSWORD_FILE:-/work/.pwd}"
+if [[ -d "${PASSWORD_FILE}" ]]; then
+    PASSWORD_FILE="${PASSWORD_FILE%/}/password"
+fi
+touch "${PASSWORD_FILE}"
+
 if [ ! -d /work/xdcchain/XDC/chaindata ]; then
-    wallet=$(XDC account new --password /work/.pwd --datadir /work/xdcchain | awk -F '[{}]' '{print $2}')
+    wallet=$(XDC account new --password "${PASSWORD_FILE}" --datadir /work/xdcchain | awk -F '[{}]' '{print $2}')
     echo "Initalizing Genesis Block"
     coinbaseaddr="$wallet"
     coinbasefile=/work/xdcchain/coinbase.txt
@@ -102,7 +108,7 @@ args=(
     --networkid 50
     --port 30303
     --unlock "${wallet}"
-    --password /work/.pwd
+    --password "${PASSWORD_FILE}"
     --mine
     --gasprice "1"
     --targetgaslimit "420000000"
