@@ -1,10 +1,7 @@
 #!/bin/bash
 
 PASSWORD_FILE="${PASSWORD_FILE:-/work/.pwd}"
-if [[ -d "${PASSWORD_FILE}" ]]; then
-    PASSWORD_FILE="/work/xdcchain/.pwd"
-    touch "${PASSWORD_FILE}"
-elif [[ ! -e "${PASSWORD_FILE}" ]]; then
+if [[ ! -e "${PASSWORD_FILE}" ]]; then
     if ! touch "${PASSWORD_FILE}" 2>/dev/null; then
         PASSWORD_FILE="/work/xdcchain/.pwd"
         touch "${PASSWORD_FILE}"
