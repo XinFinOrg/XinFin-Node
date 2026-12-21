@@ -2,18 +2,12 @@
 
 PASSWORD_FILE="${PASSWORD_FILE:-/work/.pwd}"
 if [[ -d "${PASSWORD_FILE}" ]]; then
-    PASSWORD_FILE="/runtime/xdc-password"
-    touch "${PASSWORD_FILE}" 2>/dev/null || {
-        PASSWORD_FILE="/tmp/xdc-password"
-        touch "${PASSWORD_FILE}"
-    }
+    PASSWORD_FILE="/work/xdcchain/.pwd"
+    touch "${PASSWORD_FILE}"
 elif [[ ! -e "${PASSWORD_FILE}" ]]; then
     if ! touch "${PASSWORD_FILE}" 2>/dev/null; then
-        PASSWORD_FILE="/runtime/xdc-password"
-        touch "${PASSWORD_FILE}" 2>/dev/null || {
-            PASSWORD_FILE="/tmp/xdc-password"
-            touch "${PASSWORD_FILE}"
-        }
+        PASSWORD_FILE="/work/xdcchain/.pwd"
+        touch "${PASSWORD_FILE}"
     fi
 fi
 
