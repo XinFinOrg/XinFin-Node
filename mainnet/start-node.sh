@@ -72,7 +72,23 @@ else
     gc_mode=$GC_MODE
 fi
 
-INSTANCE_IP=$(curl https://checkip.amazonaws.com)
+INSTANCE_IP="${PUBLIC_IP:-${public_ip:-}}"
+
+if [[ -z "${INSTANCE_IP}" ]]; then
+    IP_FILE="${PUBLIC_IP_FILE:-/runtime/public_ip}"
+    if [[ -s "${IP_FILE}" ]]; then
+        INSTANCE_IP="$(tr -d '[:space:]' < "${IP_FILE}")"
+    fi
+fi
+
+if [[ -z "${INSTANCE_IP}" ]]; then
+    INSTANCE_IP="$(curl -fsS https://checkip.amazonaws.com)"
+fi
+
+if [[ -z "${INSTANCE_IP}" ]]; then
+    echo "ERROR: unable to determine public IP" >&2
+    exit 1
+fi
 netstats="${INSTANCE_NAME}:xinfin_xdpos_hybrid_network_stats@stats.xinfin.network:3000"
 
 echo "Starting nodes with $bootnodes ..."
@@ -133,6 +149,10 @@ else
     args+=(
         --ws=false
     )
+fi
+
+if [[ $# -gt 0 ]]; then
+    args+=("$@")
 fi
 
 # exec so XDC becomes PID 1 and receives SIGTERM from docker stop directly
