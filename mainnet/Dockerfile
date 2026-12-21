@@ -2,6 +2,10 @@ FROM golang:1.23
 
 WORKDIR /work
 
+COPY genesis.json /work/genesis.json
+COPY bootnodes.list /work/bootnodes.list
+COPY start-node.sh /work/start-node.sh
+
 RUN \
     apt-get update && apt-get install -y git build-essential && \
     git clone https://github.com/XinFinOrg/XDPoSChain.git xdcchain && \

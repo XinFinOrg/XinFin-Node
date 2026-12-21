@@ -2,11 +2,11 @@ services:
   xinfinnetwork:
     container_name: xdcnetwork-mainnet-node
     image: xinfinorg/xdposchain:v2.7.1
+    build:
+      context: .
+      dockerfile: Dockerfile
     volumes:
       - "./xdcchain:/work/xdcchain"
-      - "./genesis.json:/work/genesis.json"
-      - "./start-node.sh:/work/start.sh"
-      - "./bootnodes.list:/work/bootnodes.list"
       - "./.pwd:/work/.pwd"
       - "/etc/localtime:/etc/localtime:ro"
     pull_policy: always
