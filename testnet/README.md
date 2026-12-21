@@ -66,6 +66,14 @@ The container runs with `network_mode: host` — ports bind directly on the host
 
 ---
 
+## Public IP and Additional Arguments
+
+The launcher selects the advertised public IP in this order: `PUBLIC_IP`, `public_ip`, the file named by `PUBLIC_IP_FILE`, `/runtime/public_ip`, then `https://checkip.amazonaws.com`. Set `PUBLIC_IP_FILE` when an init container or another process writes the address to a shared file.
+
+Additional arguments passed to `start-apothem.sh` are appended to the `XDC` command. For example, `start-apothem.sh --maxpeers 100` adds `--maxpeers 100` to the node process.
+
+---
+
 ## XDC Node Flags
 
 These flags are passed to the `XDC` binary by `start-apothem.sh`. Most are derived from the env variables above.
