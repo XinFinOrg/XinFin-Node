@@ -114,14 +114,14 @@ args=(
     --XDCx.datadir /work/xdcchain/XDCx
     --networkid 51
     --port 30312
-    --unlock "${wallet}"
-    --password /work/.pwd
-    --miner.etherbase "${wallet}"
-    --mine
     --gasprice "1"
     --targetgaslimit "420000000"
     --verbosity "${log_level}"
 )
+
+if [[ "${MINE:-false}" == "true" ]]; then
+    args+=(--unlock "${wallet}" --password /work/.pwd --miner.etherbase "${wallet}" --mine)
+fi
 
 if [[ "${store_reward}" == "true" ]]; then
     args+=(--store-reward)
