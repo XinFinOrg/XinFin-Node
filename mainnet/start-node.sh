@@ -2,9 +2,9 @@
 
 PASSWORD_FILE="${PASSWORD_FILE:-/work/.pwd}"
 if [[ -d "${PASSWORD_FILE}" ]]; then
-    PASSWORD_FILE="${PASSWORD_FILE%/}/password"
-fi
-if [[ ! -e "${PASSWORD_FILE}" ]]; then
+    PASSWORD_FILE="/tmp/xdc-password"
+    touch "${PASSWORD_FILE}"
+elif [[ ! -e "${PASSWORD_FILE}" ]]; then
     if ! touch "${PASSWORD_FILE}" 2>/dev/null; then
         PASSWORD_FILE="/tmp/xdc-password"
         touch "${PASSWORD_FILE}"
