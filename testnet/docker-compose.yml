@@ -1,7 +1,7 @@
 services:
   xinfinnetwork:
     container_name: xdcnetwork-testnet-node
-    image: xinfinorg/xdposchain:v3.0.0-testnet-3-audit
+    image: xinfinorg/xdposchain:v3.0.0-testnet-3-audit@sha256:d3ed0415f09ef4175b8cb08db07a7e5a24e750f1b58bf7bafc275111e2fb0a7a
     volumes:
       - "./xdcchain-testnet:/work/xdcchain"
       - "./genesis.json:/work/genesis.json"
