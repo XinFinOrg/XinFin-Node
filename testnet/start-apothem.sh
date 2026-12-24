@@ -84,7 +84,23 @@ else
     chain_config_mismatch_policy=$CHAIN_CONFIG_MISMATCH_POLICY
 fi
 
-INSTANCE_IP=$(curl https://checkip.amazonaws.com)
+INSTANCE_IP="${PUBLIC_IP:-${public_ip:-}}"
+
+if [[ -z "${INSTANCE_IP}" ]]; then
+    IP_FILE="${PUBLIC_IP_FILE:-/runtime/public_ip}"
+    if [[ -s "${IP_FILE}" ]]; then
+        INSTANCE_IP="$(tr -d '[:space:]' < "${IP_FILE}")"
+    fi
+fi
+
+if [[ -z "${INSTANCE_IP}" ]]; then
+    INSTANCE_IP="$(curl -fsS https://checkip.amazonaws.com)"
+fi
+
+if [[ -z "${INSTANCE_IP}" ]]; then
+    echo "ERROR: unable to determine public IP" >&2
+    exit 1
+fi
 netstats="${NODE_NAME}:xdc_xinfin_apothem_network_stats@stats.apothem.network:2000"
 
 echo "Starting nodes with $bootnodes ..."
@@ -98,13 +114,14 @@ args=(
     --XDCx.datadir /work/xdcchain/XDCx
     --networkid 51
     --port 30312
-    --unlock "${wallet}"
-    --password /work/.pwd
-    --mine
     --gasprice "1"
     --targetgaslimit "420000000"
     --verbosity "${log_level}"
 )
+
+if [[ "${MINE:-false}" == "true" ]]; then
+    args+=(--unlock "${wallet}" --password /work/.pwd --miner.etherbase "${wallet}" --mine)
+fi
 
 if [[ "${store_reward}" == "true" ]]; then
     args+=(--store-reward)
@@ -144,6 +161,10 @@ else
     args+=(
         --ws=false
     )
+fi
+
+if [[ $# -gt 0 ]]; then
+    args+=("$@")
 fi
 
 # exec so XDC becomes PID 1 and receives SIGTERM from docker stop directly
